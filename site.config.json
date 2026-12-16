@@ -1,0 +1,20 @@
+{
+  "title": "rainwit的个人网站",
+  "shortTitle": "rainwit",
+  "subtitle": "数学学习笔记、手写推导与慢节奏的个人感悟",
+  "issueTagline": "MATHEMATICS & ESSAYS · PERSONAL JOURNAL",
+  "author": "rainwit",
+  "heroQuote": "在公理与直觉之间缓慢穿行，把推演留在草稿纸上，把片刻的清澈留在这里。",
+  "heroNote": "收录数学分析、高等代数、实变函数与几何的学习笔记（LaTeX 源码与手写扫描）以及零散随笔。",
+  "aboutIntro": "你好，我是 rainwit。这里是我的个人数字笔记本与随笔集：一半用来整理严谨的数学推导与手写草稿，一半用来安放阅读、学习与日常里的个人感悟。",
+  "aboutDetail": "网站里的正式笔记直接由 LaTeX (.tex) 源文件编译生成，同时支持直接浏览手写扫描页与 PDF 原件。不需要复杂的后台，保持简单、安静、长久。",
+  "githubUrl": "https://github.com/rainwit",
+  "email": "",
+  "subjects": [
+    { "id": "数学分析", "en": "Mathematical Analysis", "accent": "#b85c38" },
+    { "id": "高等代数", "en": "Advanced Algebra", "accent": "#3f6a70" },
+    { "id": "实变函数", "en": "Real Analysis", "accent": "#6c5b7b" },
+    { "id": "几何", "en": "Geometry", "accent": "#5b7553" },
+    { "id": "其他", "en": "Miscellaneous", "accent": "#8c6d46" }
+  ]
+}

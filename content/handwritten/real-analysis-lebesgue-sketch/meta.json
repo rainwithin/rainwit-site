@@ -1,0 +1,11 @@
+{
+  "title": "实变函数手写草稿：Carathéodory 可测条件与外测度",
+  "subject": "实变函数",
+  "date": "2026-12-14",
+  "summary": "手写推导示例：展示扫描图片与草稿页在网站中的翻页、缩放与全屏灯箱阅读效果。以后把 iPad 导出的图片或 PDF 直接放进 content/handwritten/ 即可自动生成同类页面。",
+  "tags": ["手写笔记", "外测度", "Carathéodory条件"],
+  "captions": {
+    "01-outer-measure.svg": "外测度的次可加性与 Carathéodory 分割条件",
+    "02-fatou-sketch.svg": "Fatou 引理与控制收敛定理的直觉草图"
+  }
+}

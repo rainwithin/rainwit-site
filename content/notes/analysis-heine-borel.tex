@@ -1,0 +1,66 @@
+% subject: 数学分析
+% date: 2026-12-12
+% tags: 紧致性, Heine-Borel, 实数完备性
+% summary: 从闭区间套到有限覆盖定理：梳理实数系完备性六大等价定理之间的逻辑脉络与典型应用。
+% featured: true
+
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+
+\title{实数完备性与 Heine-Borel 有限覆盖定理}
+\author{rainwit}
+\date{2026-12-12}
+
+\begin{document}
+\maketitle
+
+在数学分析的开篇，实数系的完备性往往以多个等价命题的面貌出现：确界原理、单调有界定理、闭区间套定理、Bolzano-Weierstrass 致密性定理、Cauchy 收敛准则以及 Heine-Borel 有限覆盖定理。它们看似形态各异，本质上都在刻画“实数轴上没有空隙”这一几何与拓扑事实。
+
+\section{有限覆盖定理的表述}
+
+\begin{definition}[开覆盖与有限子覆盖]
+设 $E \subset \R$，若一族开集 $\mathcal{U} = \{U_\alpha\}_{\alpha \in I}$ 满足
+\[
+E \subset \bigcup_{\alpha \in I} U_\alpha,
+\]
+则称 $\mathcal{U}$ 是 $E$ 的一个\textbf{开覆盖}。若存在有限个指标 $\alpha_1, \dots, \alpha_n \in I$，使得 $E \subset \bigcup_{k=1}^n U_{\alpha_k}$，则称其具有\textbf{有限子覆盖}。
+\end{definition}
+
+\begin{theorem}[Heine-Borel 定理]
+实数轴上的有界闭区间 $[a, b]$ 的任意开覆盖，必存在有限子覆盖。
+\end{theorem}
+
+\begin{proof}[利用闭区间套定理的二分法证明]
+采用反证法。假设 $\mathcal{U}$ 是 $[a, b]$ 的一个开覆盖，但它不存在有限子覆盖。令 $I_0 = [a, b]$，将 $I_0$ 二等分为两个闭子区间，则至少有一个子区间不能被 $\mathcal{U}$ 中的有限个开集覆盖，记为 $I_1$。
+
+重复上述二等分过程，得到一列闭区间套 $I_0 \supset I_1 \supset I_2 \supset \cdots$，满足：
+\begin{itemize}
+\item 每个 $I_n = [a_n, b_n]$ 都不能被 $\mathcal{U}$ 中的有限个开集覆盖；
+\item 区间长度 $|I_n| = \dfrac{b - a}{2^n} \to 0 \ (n \to \infty)$。
+\end{itemize}
+
+由闭区间套定理，存在唯一一点 $\xi \in \bigcap_{n=0}^{\infty} I_n \subset [a, b]$。由于 $\mathcal{U}$ 覆盖 $[a, b]$，必存在某个开集 $U_{\alpha_0} \in \mathcal{U}$ 使得 $\xi \in U_{\alpha_0}$。又因 $U_{\alpha_0}$ 是开集，存在 $\delta > 0$ 使 $(\xi - \delta, \xi + \delta) \subset U_{\alpha_0}$。
+
+当 $n$ 充分大时，$|I_n| < \delta$，且 $\xi \in I_n$，从而必有
+\[
+I_n \subset (\xi - \delta, \xi + \delta) \subset U_{\alpha_0}.
+\]
+这意味着 $I_n$ 仅用一个开集 $U_{\alpha_0}$ 即可覆盖，与 $I_n$ 的选取矛盾。
+\end{proof}
+
+\section{为什么“有限覆盖”如此好用？}
+
+有限覆盖定理的核心威力，在于把\textbf{局部性质}提升为\textbf{整体一致性质}\footnote{在后续的一般拓扑与微分流形课程中，这种性质会被抽象为“紧致性”（compactness）。}。最经典的例子便是闭区间上连续函数的一致连续性（Cantor 定理）：
+
+\begin{proposition}[Cantor 一致连续定理]
+若 $f: [a, b] \to \R$ 连续，则 $f$ 在 $[a, b]$ 上一致连续。
+\end{proposition}
+
+\begin{remark}
+证明时对每一点 $x \in [a, b]$ 利用局部连续性取邻域 $(x - \delta_x/2, x + \delta_x/2)$，借助 Heine-Borel 抽出有限个 $\delta_{x_1}, \dots, \delta_{x_m}$，取 $\delta = \min_k (\delta_{x_k}/2) > 0$ 便把“依赖点 $x$ 的 $\delta_x$”统一成了全局的 $\delta$。
+\end{remark}
+
+\end{document}

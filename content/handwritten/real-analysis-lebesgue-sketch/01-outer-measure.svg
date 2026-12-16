@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1180" width="900" height="1180">
+  <defs>
+    <pattern id="ruledPaper" width="900" height="44" patternUnits="userSpaceOnUse">
+      <rect width="900" height="44" fill="#fdfaf2"/>
+      <line x1="0" y1="43" x2="900" y2="43" stroke="#e4dccb" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="1180" fill="url(#ruledPaper)"/>
+  <line x1="88" y1="0" x2="88" y2="1180" stroke="#e3b8ad" stroke-width="1.5"/>
+
+  <g font-family="'Noto Serif SC', 'Kaiti SC', 'STKaiti', Georgia, serif" fill="#23201c">
+    <text x="116" y="76" font-size="30" font-weight="700" fill="#1e1b18">实变函数 · 手写推导草稿 (Page 1)</text>
+    <text x="690" y="76" font-size="18" fill="#847a70">2026.12.14</text>
+    <path d="M114 92 Q 360 98, 795 90" stroke="#b85c38" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+    <text x="116" y="148" font-size="23" font-weight="600" fill="#b85c38">§1. Lebesgue 外测度 m*(E)</text>
+    <text x="116" y="196" font-size="21">对任意 E ⊂ ℝ，定义：</text>
+    <text x="150" y="246" font-size="23" font-style="italic">m*(E) = inf { ∑ |I_k|  :  E ⊂ ⋃_{k=1}^∞ I_k ,  I_k 为开区间 }</text>
+
+    <text x="116" y="310" font-size="20" fill="#3f6a70">三条核心性质：</text>
+    <text x="140" y="356" font-size="20">① 非负性：m*(∅) = 0，且 m*(E) ≥ 0</text>
+    <text x="140" y="400" font-size="20">② 单调性：A ⊂ B  ⇒  m*(A) ≤ m*(B)</text>
+    <text x="140" y="444" font-size="20">③ 可数次可加性：m*(⋃_{n=1}^∞ E_n) ≤ ∑_{n=1}^∞ m*(E_n)</text>
+
+    <rect x="112" y="492" width="690" height="170" rx="10" fill="rgba(184,92,56,0.06)" stroke="#b85c38" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="136" y="534" font-size="22" font-weight="600" fill="#b85c38">Carathéodory 可测条件（用任意“测试集” T 去切 E）</text>
+    <text x="136" y="582" font-size="22" font-style="italic">∀ T ⊂ ℝ,   m*(T) = m*(T ∩ E) + m*(T ∩ E^c)</text>
+    <text x="136" y="632" font-size="19" fill="#544d46">注：由于次可加性恒有 “≤”，实际验证时只需证 “≥” 即可！</text>
+
+    <!-- 几何示意图 -->
+    <g transform="translate(150, 710)">
+      <text x="0" y="0" font-size="19" fill="#3f6a70">几何直觉图：可测集 E 把测试集 T 干净地劈成两块，边界没有“毛刺纠缠”</text>
+      <ellipse cx="195" cy="135" rx="135" ry="82" fill="rgba(63,106,112,0.12)" stroke="#3f6a70" stroke-width="2.2"/>
+      <path d="M 225 45 C 210 110, 240 165, 215 235" stroke="#b85c38" stroke-width="2.6" fill="none"/>
+      <text x="118" y="142" font-size="20" fill="#23201c">T ∩ E</text>
+      <text x="242" y="142" font-size="20" fill="#23201c">T ∩ E^c</text>
+      <text x="230" y="42" font-size="18" fill="#b85c38">∂E</text>
+
+      <text x="380" y="102" font-size="19" fill="#23201c">若 m*(E) = 0：</text>
+      <text x="380" y="142" font-size="19" fill="#544d46">m*(T ∩ E) ≤ m*(E) = 0</text>
+      <text x="380" y="182" font-size="19" fill="#544d46">m*(T ∩ E^c) ≤ m*(T)</text>
+      <text x="380" y="222" font-size="19" fill="#b85c38">⇒ 零测集必可测（完备性）</text>
+    </g>
+
+    <text x="116" y="1032" font-size="19" fill="#544d46">下一步推导：证明全体可测集 𝓜 构成 σ-代数，且 m* 限制在 𝓜 上满足可数可加性。</text>
+    <text x="116" y="1105" font-size="16" fill="#847a70">提示：这是网站自带的示例手写稿页面，替换为你的 iPad / 扫描图片即可直接展示。</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+% subject: 实变函数
+% date: 2026-12-06
+% tags: 控制收敛定理, Fatou引理, 勒贝格积分
+% summary: 对比单调收敛定理、Fatou 引理与 Lebesgue 控制收敛定理的条件边界，并附典型反例提醒。
+
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Lebesgue 积分的三大极限定理与反例清单}
+\author{rainwit}
+\date{2026-12-06}
+
+\begin{document}
+\maketitle
+
+Riemann 积分在“极限与积分交换顺序”这件事上显得过于脆弱，往往需要一致收敛这样苛刻的条件。Lebesgue 积分的真正魅力，体现在三大极限定理对逐点收敛（甚至几乎处处收敛）的惊人宽容度。
+
+\section{三大定理速览}
+
+\begin{theorem}[Levi 单调收敛定理，MCT]
+设 $\{f_n\}$ 是可测集 $E$ 上的非负可测函数列，且单调递增趋于 $f$（即 $0 \le f_1 \le f_2 \le \cdots$ 且 $f_n \to f$ a.e.），则
+\[
+\lim_{n \to \infty} \int_E f_n \dd m = \int_E f \dd m.
+\]
+\end{theorem}
+
+\begin{lemma}[Fatou 引理]
+设 $\{f_n\}$ 是 $E$ 上的非负可测函数列，则
+\[
+\int_E \liminf_{n \to \infty} f_n \dd m \le \liminf_{n \to \infty} \int_E f_n \dd m.
+\]
+\end{lemma}
+
+\begin{theorem}[Lebesgue 控制收敛定理，DCT]
+设 $\{f_n\}$ 在 $E$ 上几乎处处收敛于 $f$，且存在可积函数 $g \in L^1(E)$ 使得 $|f_n(x)| \le g(x)$ a.e. 对所有 $n$ 成立，则 $f \in L^1(E)$ 且
+\[
+\lim_{n \to \infty} \int_E f_n \dd m = \int_E f \dd m, \qquad \lim_{n \to \infty} \int_E |f_n - f| \dd m = 0.
+\]
+\end{theorem}
+
+\section{质量逃逸：为什么需要控制函数？}
+
+若去掉控制函数 $g \in L^1(E)$，即使 $f_n \ge 0$ 且逐点收敛到 $0$，积分极限也未必为 $0$。记住以下三种“质量逃逸”机制就足够应对绝大多数辨析题：
+
+\begin{example}[三种经典逃逸反例]
+\begin{enumerate}
+\item \textbf{逃向无穷远}：$f_n(x) = \chi_{[n, n+1]}(x)$ 在 $\R$ 上处处趋于 $0$，但 $\int_\R f_n = 1$。
+\item \textbf{挤压变尖（质量集中）}：$f_n(x) = n \chi_{(0, 1/n)}(x)$ 在 $(0,1)$ 上处处趋于 $0$，但积分恒为 $1$。
+\item \textbf{铺平扩散}：$f_n(x) = \frac{1}{n} \chi_{[0, n]}(x)$ 甚至在 $\R$ 上\emph{一致收敛}于 $0$，但积分恒为 $1$！
+\end{enumerate}
+\end{example}
+
+\begin{remark}
+把 Fatou 引理记成“质量在取极限的过程中可能丢失，但不会凭空多出来”，直觉上就永远不会把不等号方向写反。
+\end{remark}
+
+\end{document}

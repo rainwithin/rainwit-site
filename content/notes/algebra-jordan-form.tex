@@ -1,0 +1,62 @@
+% subject: 高等代数
+% date: 2026-12-10
+% tags: Jordan标准形, 不变子空间, 幂零算子
+% summary: 跳过繁琐的行列式因子计算，从核空间升链与循环子空间的角度重新理解复数域上的 Jordan 标准形。
+% featured: true
+
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+
+\title{从不变子空间看 Jordan 标准形的几何直觉}
+\author{rainwit}
+\date{2026-12-10}
+
+\begin{document}
+\maketitle
+
+初次学习高等代数时，常通过 $\lambda$-矩阵的初等变换求不变因子与初等因子来推出 Jordan 标准形。但若想真正“看见”一个线性变换在空间中的作用，最好回到线性空间自身的直和分解。
+
+\section{第一步：广义特征子空间分解}
+
+设 $V$ 是复数域 $\C$ 上的 $n$ 维线性空间，$\mathcal{A} \in \mathcal{L}(V)$。设其特征多项式分解为
+\[
+f(\lambda) = (\lambda - \lambda_1)^{m_1}(\lambda - \lambda_2)^{m_2} \cdots (\lambda - \lambda_s)^{m_s},
+\]
+其中 $\lambda_1, \dots, \lambda_s$ 互不相同。定义对应的\textbf{广义特征子空间}（根子空间）为
+\[
+V_{\lambda_i} = \Ker(\mathcal{A} - \lambda_i \mathcal{I})^{m_i}.
+\]
+
+\begin{theorem}[根子空间直和分解]
+每个 $V_{\lambda_i}$ 都是 $\mathcal{A}$-不变子空间，且
+\[
+V = V_{\lambda_1} \oplus V_{\lambda_2} \oplus \cdots \oplus V_{\lambda_s}, \qquad \dim V_{\lambda_i} = m_i.
+\]
+\end{theorem}
+
+这一步已经把一般的线性算子完全化归为各个根子空间上“数乘 + 幂零”的形式：在 $V_{\lambda_i}$ 上，记 $\mathcal{N}_i = \mathcal{A}|_{V_{\lambda_i}} - \lambda_i \mathcal{I}$，则 $\mathcal{N}_i$ 是幂零算子。
+
+\section{第二步：幂零算子的核空间升链}
+
+设 $\mathcal{N} \in \mathcal{L}(W)$ 为幂零算子，即存在最小正整数 $k$ 使得 $\mathcal{N}^k = 0$。考察核空间的严格升链：
+\[
+\{0\} = \Ker \mathcal{N}^0 \subsetneq \Ker \mathcal{N}^1 \subsetneq \Ker \mathcal{N}^2 \subsetneq \cdots \subsetneq \Ker \mathcal{N}^k = W.
+\]
+
+\begin{proposition}[阶梯计数公式]
+记 $d_j = \dim \Ker \mathcal{N}^j - \dim \Ker \mathcal{N}^{j-1}$，则数列 $d_1 \ge d_2 \ge \cdots \ge d_k \ge 1$ 单调不增，且恰有 $d_j - d_{j+1}$ 个阶数为 $j$ 的 Jordan 块（约定 $d_{k+1} = 0$）。
+\end{proposition}
+
+\begin{remark}[记忆方式]
+把每个 Jordan 块想成一条被 $\mathcal{N}$ 逐步推向 $0$ 的链条：
+\[
+v \xrightarrow{\mathcal{N}} \mathcal{N}v \xrightarrow{\mathcal{N}} \cdots \xrightarrow{\mathcal{N}} \mathcal{N}^{j-1}v \xrightarrow{\mathcal{N}} 0.
+\]
+每次施加 $\mathcal{N}$，所有链条同时缩短一格，因此 $d_j$ 恰好等于“长度至少为 $j$ 的链条个数”。从这里就能立刻看出为什么不同阶数 Jordan 块的个数完全由 $\operatorname{rank}(\mathcal{N}^j)$ 唯一决定。
+\end{remark}
+
+\end{document}

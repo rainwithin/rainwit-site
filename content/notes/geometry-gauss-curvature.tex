@@ -1,0 +1,53 @@
+% subject: 几何
+% date: 2026-12-03
+% tags: 微分几何, 高斯曲率, 绝妙定理, 第一基本形式
+% summary: 从曲面的第一、第二基本形式出发，梳理主曲率、高斯曲率与 Gauss 绝妙定理的内蕴意义。
+
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\newcommand{\R}{\mathbb{R}}
+
+\title{曲面的第一基本形式与高斯绝妙定理}
+\author{rainwit}
+\date{2026-12-03}
+
+\begin{document}
+\maketitle
+
+想象一只生活在二维曲面上的蚂蚁，它无法跳出曲面进入三维欧氏空间 $\R^3$，只能沿着曲面爬行、测量曲线长度与两条切线的夹角。它能够知道自己所在的世界究竟是平的，还是像球面一样弯曲的吗？
+
+\section{第一与第二基本形式}
+
+设正则曲面 $S \subset \R^3$ 的局部参数化为 $\mathbf{r}(u, v)$，切向量为 $\mathbf{r}_u, \mathbf{r}_v$，单位法向量为 $\mathbf{n} = \frac{\mathbf{r}_u \times \mathbf{r}_v}{\|\mathbf{r}_u \times \mathbf{r}_v\|}$。
+
+\begin{definition}[第一基本形式]
+切空间上的诱导黎曼度量称为第一基本形式：
+\[
+\mathrm{I} = \mathrm{d}\mathbf{r} \cdot \mathrm{d}\mathbf{r} = E \mathrm{d}u^2 + 2F \mathrm{d}u\mathrm{d}v + G \mathrm{d}v^2,
+\]
+其中 $E = \mathbf{r}_u \cdot \mathbf{r}_u$，$F = \mathbf{r}_u \cdot \mathbf{r}_v$，$G = \mathbf{r}_v \cdot \mathbf{r}_v$。
+\end{definition}
+
+所有仅依赖 $E, F, G$ 及其偏导数的几何量都是\textbf{内蕴的}（intrinsic）——也就是曲面上那只蚂蚁完全可以自己测出来的量。而刻画曲面在 $\R^3$ 中如何弯曲的第二基本形式则是
+\[
+\mathrm{II} = -\mathrm{d}\mathbf{r} \cdot \mathrm{d}\mathbf{n} = L \mathrm{d}u^2 + 2M \mathrm{d}u\mathrm{d}v + N \mathrm{d}v^2.
+\]
+由此定义\textbf{高斯曲率}（Gaussian curvature）为两个主曲率的乘积：
+\[
+K = k_1 k_2 = \frac{LN - M^2}{EG - F^2}.
+\]
+
+\section{Theorema Egregium（绝妙定理）}
+
+从定义上看，$K$ 用到了法向量 $\mathbf{n}$ 和第二基本形式 $L, M, N$，似乎强烈依赖于曲面如何嵌入 $\R^3$。然而 Gauss 证明了令人震惊的事实：
+
+\begin{theorem}[Gauss 绝妙定理]
+曲面的高斯曲率 $K$ 仅由第一基本形式系数 $E, F, G$ 及其一阶、二阶偏导数决定；因而在局部等距变换下保持不变。
+\end{theorem}
+
+\begin{example}[为什么平面地图必然失真]
+半径为 $R$ 的球面处处有常高斯曲率 $K = 1/R^2 > 0$，而平面的高斯曲率恒为 $K = 0$。由绝妙定理，球面的任何一小块都不可能无拉伸、无压缩地等距展开到平面上——这也从数学上彻底解释了为何不存在既保距又保角的完美世界地图。
+\end{example}
+
+\end{document}

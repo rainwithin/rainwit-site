@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1180" width="900" height="1180">
+  <defs>
+    <pattern id="ruledPaper2" width="900" height="44" patternUnits="userSpaceOnUse">
+      <rect width="900" height="44" fill="#fdfaf2"/>
+      <line x1="0" y1="43" x2="900" y2="43" stroke="#e4dccb" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="1180" fill="url(#ruledPaper2)"/>
+  <line x1="88" y1="0" x2="88" y2="1180" stroke="#e3b8ad" stroke-width="1.5"/>
+
+  <g font-family="'Noto Serif SC', 'Kaiti SC', 'STKaiti', Georgia, serif" fill="#23201c">
+    <text x="116" y="76" font-size="30" font-weight="700" fill="#1e1b18">实变函数 · 手写推导草稿 (Page 2)</text>
+    <text x="690" y="76" font-size="18" fill="#847a70">2026.12.14</text>
+    <path d="M114 92 Q 420 86, 795 94" stroke="#3f6a70" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+    <text x="116" y="150" font-size="23" font-weight="600" fill="#3f6a70">§2. 由单调收敛定理（MCT）推导 Fatou 引理</text>
+    <text x="116" y="202" font-size="20">设 f_n ≥ 0 为可测函数列。为了构造单调递增列，定义“尾部下确界”：</text>
+    <text x="160" y="256" font-size="23" font-style="italic">g_k(x) := inf_{n ≥ k} f_n(x)</text>
+
+    <text x="116" y="318" font-size="20">观察两个立即可得的事实：</text>
+    <text x="142" y="366" font-size="20">1) 0 ≤ g_1 ≤ g_2 ≤ ··· 且 g_k(x) ↑ liminf_{n→∞} f_n(x)</text>
+    <text x="142" y="414" font-size="20">2) 对一切 n ≥ k，都有 g_k ≤ f_n  ⇒  ∫ g_k ≤ ∫ f_n</text>
+
+    <text x="116" y="478" font-size="20">对右边关于 n ≥ k 取下确界，立得：</text>
+    <text x="190" y="532" font-size="23" font-style="italic" fill="#b85c38">∫_E g_k dm  ≤  inf_{n ≥ k} ∫_E f_n dm</text>
+
+    <text x="116" y="596" font-size="20">两端令 k → ∞，左边用 MCT，右边按定义正是 liminf：</text>
+    <rect x="130" y="626" width="620" height="76" rx="8" fill="rgba(63,106,112,0.08)" stroke="#3f6a70" stroke-width="1.8"/>
+    <text x="170" y="673" font-size="24" font-style="italic" fill="#1e1b18">∫_E (liminf f_n) dm  ≤  liminf ∫_E f_n dm   □</text>
+
+    <!-- 质量逃逸小图 -->
+    <g transform="translate(130, 765)">
+      <text x="0" y="0" font-size="20" font-weight="600" fill="#6c5b7b">严格不等号草图：脉冲向右逃逸</text>
+      <line x1="20" y1="185" x2="620" y2="185" stroke="#524b44" stroke-width="2"/>
+      <line x1="40" y1="205" x2="40" y2="45" stroke="#524b44" stroke-width="2"/>
+      <rect x="90" y="95" width="75" height="90" fill="rgba(184,92,56,0.22)" stroke="#b85c38" stroke-width="2"/>
+      <rect x="215" y="95" width="75" height="90" fill="rgba(63,106,112,0.18)" stroke="#3f6a70" stroke-width="2" stroke-dasharray="5 3"/>
+      <rect x="350" y="95" width="75" height="90" fill="rgba(108,91,123,0.14)" stroke="#6c5b7b" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="115" y="82" font-size="17" fill="#b85c38">f_1</text>
+      <text x="240" y="82" font-size="17" fill="#3f6a70">f_2</text>
+      <text x="375" y="82" font-size="17" fill="#6c5b7b">f_3 → ∞</text>
+      <text x="465" y="135" font-size="18" fill="#544d46">面积恒为 1</text>
+      <text x="465" y="165" font-size="18" fill="#544d46">逐点极限 = 0</text>
+    </g>
+
+    <text x="116" y="1065" font-size="19" fill="#544d46">备注：再把 Fatou 引理分别套在 g + f_n ≥ 0 与 g - f_n ≥ 0 上，三行就能推出 DCT。</text>
+  </g>
+</svg>
