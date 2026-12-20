@@ -1,0 +1,32 @@
+[
+  {
+    "title": "晴天",
+    "artist": "周杰伦",
+    "album": "叶惠美",
+    "date": "2026-12-18",
+    "mood": "晚自习循环",
+    "note": "写完一页实变函数证明后戴上耳机听，前奏一响，整个人都松弛下来。（示例歌曲，可在 content/fun/songs.json 里换成你喜欢的歌）",
+    "link": "https://music.163.com/#/search/m/?s=%E6%99%B4%E5%A4%A9%20%E5%91%A8%E6%9D%B0%E4%BC%A6",
+    "accent": "#b85c38"
+  },
+  {
+    "title": "Summer",
+    "artist": "久石让",
+    "album": "菊次郎的夏天 OST",
+    "date": "2026-12-14",
+    "mood": "散步 BGM",
+    "note": "轻快清澈的钢琴旋律，很适合傍晚走出教学楼、吹着风回宿舍的路上听。",
+    "link": "https://music.163.com/#/search/m/?s=Summer%20%E4%B9%85%E7%9F%B3%E8%AE%A9",
+    "accent": "#3f6a70"
+  },
+  {
+    "title": "夜空中最亮的星",
+    "artist": "逃跑计划",
+    "album": "世界",
+    "date": "2026-12-09",
+    "mood": "深夜单曲",
+    "note": "有时候被一道题卡住很久，听完这首歌喝口水，又能平静地坐回书桌前。",
+    "link": "https://music.163.com/#/search/m/?s=%E5%A4%9C%E7%A9%BA%E4%B8%AD%E6%9C%80%E4%BA%AE%E7%9A%84%E6%98%9F",
+    "accent": "#6c5b7b"
+  }
+]

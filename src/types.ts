@@ -53,8 +53,38 @@ export interface ContentItem {
   pages: HandwrittenPage[];
 }
 
+export interface SongItem {
+  id: string;
+  title: string;
+  artist: string;
+  album: string;
+  date: string;
+  mood: string;
+  note: string;
+  link: string;
+  audioUrl: string;
+  coverUrl: string;
+  accent: string;
+}
+
+export interface PhotoItem {
+  id: string;
+  src: string;
+  title: string;
+  date: string;
+  location: string;
+  note: string;
+  filename: string;
+}
+
+export interface FunContent {
+  songs: SongItem[];
+  photos: PhotoItem[];
+}
+
 export interface ContentPayload {
   generatedAt: string;
   site: SiteConfig;
   items: ContentItem[];
+  fun: FunContent;
 }

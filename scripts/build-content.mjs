@@ -12,6 +12,7 @@ const GENERATED_DIR = path.join(ROOT, 'src', 'generated');
 const SITE_CONFIG_PATH = path.join(ROOT, 'site.config.json');
 
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg']);
+const AUDIO_EXTS = new Set(['.mp3', '.m4a', '.ogg', '.wav', '.flac']);
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -876,6 +877,125 @@ function scanHandwrittenFolder(validSubjects) {
   return results;
 }
 
+const SONG_ACCENTS = ['#b85c38', '#3f6a70', '#6c5b7b', '#5b7553', '#9d6b53'];
+
+function scanFunFolder() {
+  const funDir = path.join(CONTENT_DIR, 'fun');
+  const songs = [];
+  const photos = [];
+
+  if (!fs.existsSync(funDir)) {
+    return { songs, photos };
+  }
+
+  // 1. 扫描喜欢的歌曲 (content/fun/songs.json)
+  const songsPath = path.join(funDir, 'songs.json');
+  if (fs.existsSync(songsPath)) {
+    try {
+      const rawSongs = JSON.parse(fs.readFileSync(songsPath, 'utf-8'));
+      if (Array.isArray(rawSongs)) {
+        const musicOutDir = path.join(PUBLIC_ASSETS_DIR, 'fun', 'music');
+
+        rawSongs.forEach((entry, idx) => {
+          if (!entry || !entry.title) return;
+
+          let audioUrl = '';
+          if (entry.audio) {
+            if (/^https?:\/\//.test(entry.audio)) {
+              audioUrl = entry.audio;
+            } else {
+              const srcAudio = path.resolve(funDir, entry.audio);
+              if (fs.existsSync(srcAudio) && fs.statSync(srcAudio).isFile() && AUDIO_EXTS.has(path.extname(srcAudio).toLowerCase())) {
+                ensureDir(musicOutDir);
+                const base = path.basename(srcAudio);
+                fs.copyFileSync(srcAudio, path.join(musicOutDir, base));
+                audioUrl = `./assets/content/fun/music/${encodeURIComponent(base)}`;
+              }
+            }
+          }
+
+          let coverUrl = '';
+          if (entry.cover) {
+            if (/^https?:\/\//.test(entry.cover)) {
+              coverUrl = entry.cover;
+            } else {
+              const srcCover = path.resolve(funDir, entry.cover);
+              if (fs.existsSync(srcCover) && fs.statSync(srcCover).isFile() && IMAGE_EXTS.has(path.extname(srcCover).toLowerCase())) {
+                ensureDir(musicOutDir);
+                const base = path.basename(srcCover);
+                fs.copyFileSync(srcCover, path.join(musicOutDir, base));
+                coverUrl = `./assets/content/fun/music/${encodeURIComponent(base)}`;
+              }
+            }
+          }
+
+          songs.push({
+            id: `song-${idx + 1}`,
+            title: String(entry.title).trim(),
+            artist: String(entry.artist || '未知歌手').trim(),
+            album: String(entry.album || '').trim(),
+            date: String(entry.date || '').trim(),
+            mood: String(entry.mood || '循环播放').trim(),
+            note: String(entry.note || '').trim(),
+            link: String(entry.link || '').trim(),
+            audioUrl,
+            coverUrl,
+            accent: entry.accent || SONG_ACCENTS[idx % SONG_ACCENTS.length],
+          });
+        });
+      }
+    } catch (err) {
+      console.warn(`[warn] 无法解析 ${songsPath}:`, err.message);
+    }
+  }
+
+  // 2. 扫描日常照片 (content/fun/photos/)
+  const photosDir = path.join(funDir, 'photos');
+  if (fs.existsSync(photosDir)) {
+    const metaPath = path.join(photosDir, 'meta.json');
+    let metaMap = {};
+    if (fs.existsSync(metaPath)) {
+      try {
+        metaMap = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
+      } catch (err) {
+        console.warn(`[warn] 无法解析 ${metaPath}:`, err.message);
+      }
+    }
+
+    const photoOutDir = path.join(PUBLIC_ASSETS_DIR, 'fun', 'photos');
+    const files = fs.readdirSync(photosDir).sort(naturalCompare);
+
+    files.forEach((file, idx) => {
+      if (file === 'meta.json') return;
+      const fullPath = path.join(photosDir, file);
+      if (!fs.statSync(fullPath).isFile()) return;
+      const ext = path.extname(file).toLowerCase();
+      if (!IMAGE_EXTS.has(ext)) return;
+
+      ensureDir(photoOutDir);
+      fs.copyFileSync(fullPath, path.join(photoOutDir, file));
+
+      const stat = fs.statSync(fullPath);
+      const info = metaMap[file] || {};
+      const fallbackTitle = file.replace(/\.[^.]+$/, '').replace(/^\d+[-_.\s]*/, '') || `日常碎片 #${idx + 1}`;
+
+      photos.push({
+        id: `photo-${idx + 1}`,
+        src: `./assets/content/fun/photos/${encodeURIComponent(file)}`,
+        title: info.title || fallbackTitle,
+        date: info.date || formatDate(stat.mtime),
+        location: info.location || '',
+        note: info.note || '',
+        filename: file,
+      });
+    });
+
+    photos.sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  return { songs, photos };
+}
+
 function main() {
   const siteConfig = JSON.parse(fs.readFileSync(SITE_CONFIG_PATH, 'utf-8'));
   const validSubjects = (siteConfig.subjects || []).map((s) => s.id);
@@ -886,6 +1006,7 @@ function main() {
   const notes = scanTexFolder('notes');
   const essays = scanTexFolder('essays');
   const handwritten = scanHandwrittenFolder(validSubjects);
+  const fun = scanFunFolder();
 
   const allItems = [...notes, ...handwritten, ...essays].sort((a, b) => {
     return b.date.localeCompare(a.date);
@@ -895,11 +1016,12 @@ function main() {
     generatedAt: new Date().toISOString(),
     site: siteConfig,
     items: allItems,
+    fun,
   };
 
   fs.writeFileSync(path.join(GENERATED_DIR, 'content.json'), JSON.stringify(payload, null, 2), 'utf-8');
   console.log(
-    `[build-content] 完成：LaTeX 笔记 ${notes.length} 篇，手写笔记 ${handwritten.length} 份，个人感悟 ${essays.length} 篇。`
+    `[build-content] 完成：LaTeX 笔记 ${notes.length} 篇，手写笔记 ${handwritten.length} 份，个人感悟 ${essays.length} 篇，歌曲 ${fun.songs.length} 首，照片 ${fun.photos.length} 张。`
   );
 }
 

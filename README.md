@@ -49,8 +49,12 @@
 ### 3. 写个人感悟
 把 `.tex` 文件放进 `content/essays/` 即可，只需写上 `\title{...}`、`% date: ...` 和正文段落。
 
-### 4. 修改站点名称、简介或学科
-编辑根目录的 [`site.config.json`](./site.config.json) 即可。
+### 4. 添加喜欢的歌曲和日常照片（「生活娱乐」版面）
+- **喜欢的歌曲**：编辑 `content/fun/songs.json`，照模板增加歌曲对象（支持外链或把本地 `.mp3` 放进 `content/fun/music/` 站内播放）。
+- **日常照片**：直接把 `.jpg / .png / .webp` 照片拖进 `content/fun/photos/` 就会自动显示在相册墙！可选编辑 `content/fun/photos/meta.json` 补充标题、地点和配文。
+
+### 5. 修改站点名称、简介或学科
+编辑根目录的 [`site.config.json`](./site.config.json) 即可。网站内也自带了详细的「操作指南」页面，随时可直接在线查看和一键复制模板。
 
 ---
 

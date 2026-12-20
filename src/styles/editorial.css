@@ -1587,3 +1587,390 @@ img {
     padding: 24px 20px;
   }
 }
+
+
+/* =========================================================
+   生活与娱乐版面（唱片歌单 + 胶片相册）
+   ========================================================= */
+.home-fun-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.home-song-mini {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-song-mini li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.9rem;
+}
+
+.home-song-mini li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.home-song-mini strong {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.home-song-mini span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.home-photo-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.home-photo-mini {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+  background: var(--bg-subtle);
+}
+
+.home-photo-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.entry-card:hover .home-photo-mini img {
+  transform: scale(1.05);
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.vinyl-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.vinyl-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.vinyl-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.vinyl-disc-wrap {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+}
+
+.vinyl-disc {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #1c1917 0%,
+    #2c2724 38%,
+    #181513 44%,
+    #2c2724 56%,
+    #181513 72%,
+    #292420 100%
+  );
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s ease;
+}
+
+.vinyl-card:hover .vinyl-disc {
+  transform: rotate(75deg);
+}
+
+.vinyl-card.is-playing .vinyl-disc {
+  animation: spinVinyl 6s linear infinite;
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-label {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--vinyl-accent, var(--accent));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-cover {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.vinyl-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.vinyl-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.vinyl-artist {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.vinyl-note {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  padding-left: 12px;
+  border-left: 2px solid var(--vinyl-accent, var(--accent));
+}
+
+.vinyl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+/* 拍立得 / 胶片风日常照片墙 */
+.photo-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.polaroid-card {
+  margin: 0;
+  padding: 12px 12px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.polaroid-card:hover {
+  transform: translateY(-5px) rotate(-0.4deg);
+  box-shadow: var(--shadow-md);
+}
+
+.polaroid-frame {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-card:hover .polaroid-frame img {
+  transform: scale(1.04);
+}
+
+.polaroid-meta {
+  padding: 12px 4px 0;
+}
+
+.polaroid-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.polaroid-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.polaroid-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.polaroid-note {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  max-width: 680px;
+  text-align: center;
+  color: #e4ddd2;
+  font-size: 0.92rem;
+}
+
+/* =========================================================
+   站内操作指南页 GuidePage
+   ========================================================= */
+.guide-workspace {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.guide-card {
+  padding: 26px 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.guide-card-accent {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-soft) 60%, var(--bg-elevated)) 0%,
+    var(--bg-elevated) 100%
+  );
+}
+
+.guide-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.guide-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.guide-card-head h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+}
+
+.guide-card-head p,
+.guide-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+}
+
+.guide-subhead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 6px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.copy-code-wrap {
+  position: relative;
+  margin-top: 12px;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  transition: all 0.2s ease;
+}
+
+.copy-code-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .song-grid,
+  .photo-wall,
+  .home-fun-grid {
+    grid-template-columns: 1fr;
+  }
+  .guide-card {
+    padding: 20px 18px;
+  }
+}

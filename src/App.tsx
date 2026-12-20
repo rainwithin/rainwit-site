@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  Camera,
   Compass,
   Feather,
   FileText,
   Moon,
+  Music,
   PenTool,
   Search,
   Shuffle,
@@ -16,6 +18,8 @@ import type { ContentItem, ContentPayload } from './types';
 import { EntryCard } from './components/EntryCard';
 import { ArticleReader } from './components/ArticleReader';
 import { HandwrittenViewer } from './components/HandwrittenViewer';
+import { FunSection } from './components/FunSection';
+import { GuidePage } from './components/GuidePage';
 
 const content = rawContent as ContentPayload;
 
@@ -23,7 +27,8 @@ type RouteState =
   | { page: 'home' }
   | { page: 'notes'; subject?: string; format?: 'all' | 'latex' | 'handwritten' }
   | { page: 'essays' }
-  | { page: 'about' }
+  | { page: 'fun' }
+  | { page: 'guide' }
   | { page: 'read'; kind: 'notes' | 'handwritten' | 'essays'; slug: string };
 
 function parseHash(): RouteState {
@@ -44,8 +49,11 @@ function parseHash(): RouteState {
   if (segments[0] === 'essays' && segments.length === 1) {
     return { page: 'essays' };
   }
-  if (segments[0] === 'about') {
-    return { page: 'about' };
+  if (segments[0] === 'fun') {
+    return { page: 'fun' };
+  }
+  if (segments[0] === 'guide' || segments[0] === 'about') {
+    return { page: 'guide' };
   }
   if (
     segments.length >= 2 &&
@@ -67,6 +75,7 @@ function navigateHash(hash: string) {
 
 export default function App() {
   const { site, items } = content;
+  const fun = content.fun || { songs: [], photos: [] };
 
   const [route, setRoute] = useState<RouteState>(() => parseHash());
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -92,7 +101,6 @@ export default function App() {
       }
     };
     window.addEventListener('hashchange', onHashChange);
-    // 初始化笔记筛选
     if (route.page === 'notes') {
       if (route.subject) setSelectedSubject(route.subject);
       if (route.format) setSelectedFormat(route.format);
@@ -256,14 +264,24 @@ export default function App() {
                 个人感悟
               </a>
               <a
-                href="#/about"
-                className={`nav-link ${route.page === 'about' ? 'active' : ''}`}
+                href="#/fun"
+                className={`nav-link ${route.page === 'fun' ? 'active' : ''}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  navigateHash('#/about');
+                  navigateHash('#/fun');
                 }}
               >
-                关于 & 使用
+                生活娱乐
+              </a>
+              <a
+                href="#/guide"
+                className={`nav-link ${route.page === 'guide' ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateHash('#/guide');
+                }}
+              >
+                操作指南
               </a>
             </nav>
 
@@ -321,25 +339,25 @@ export default function App() {
                         <button
                           type="button"
                           className="btn-ghost"
-                          onClick={() => navigateHash('#/notes?format=handwritten')}
+                          onClick={() => navigateHash('#/fun')}
                         >
-                          <PenTool size={15} />
-                          翻看手写稿
+                          <Music size={15} />
+                          歌单与日常照片
                         </button>
                       </div>
 
                       <div className="hero-stats">
                         <div className="stat-item">
                           <span className="stat-num">{studyItems.length}</span>
-                          <span className="stat-label">数学笔记</span>
-                        </div>
-                        <div className="stat-item">
-                          <span className="stat-num">{handwrittenItems.length}</span>
-                          <span className="stat-label">手写原稿</span>
+                          <span className="stat-label">数学 / 手写 ({handwrittenItems.length})</span>
                         </div>
                         <div className="stat-item">
                           <span className="stat-num">{essayItems.length}</span>
                           <span className="stat-label">个人感悟</span>
+                        </div>
+                        <div className="stat-item">
+                          <span className="stat-num">{fun.songs.length + fun.photos.length}</span>
+                          <span className="stat-label">歌单与照片</span>
                         </div>
                       </div>
                     </div>
@@ -441,6 +459,97 @@ export default function App() {
                         <span className="essay-row-meta">约 {essay.readingMinutes} 分钟</span>
                       </a>
                     ))}
+                  </div>
+                </section>
+
+                {/* 生活娱乐精选预览（歌单 + 日常照片） */}
+                <section className="section-block">
+                  <div className="section-header">
+                    <div className="section-title-group">
+                      <h2 className="section-title">生活与娱乐</h2>
+                      <span className="section-en">Music &amp; Daily Photos</span>
+                    </div>
+                    <a
+                      href="#/fun"
+                      className="section-more"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateHash('#/fun');
+                      }}
+                    >
+                      进入生活角落 <ArrowRight size={15} />
+                    </a>
+                  </div>
+
+                  <div className="home-fun-grid">
+                    <div
+                      className="entry-card"
+                      onClick={() => navigateHash('#/fun')}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          navigateHash('#/fun');
+                        }
+                      }}
+                    >
+                      <div>
+                        <div className="entry-meta-top">
+                          <span className="subject-pill">
+                            <Music size={12} /> 正在循环的歌
+                          </span>
+                          <span className="entry-date">{fun.songs.length} 首</span>
+                        </div>
+                        <ul className="home-song-mini">
+                          {fun.songs.slice(0, 3).map((s) => (
+                            <li key={s.id}>
+                              <strong>{s.title}</strong>
+                              <span>
+                                {s.artist} · {s.mood}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="entry-footer">
+                        <span>听歌小记与歌单唱片墙</span>
+                        <span>进入 →</span>
+                      </div>
+                    </div>
+
+                    <div
+                      className="entry-card"
+                      onClick={() => navigateHash('#/fun')}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          navigateHash('#/fun');
+                        }
+                      }}
+                    >
+                      <div>
+                        <div className="entry-meta-top">
+                          <span className="subject-pill">
+                            <Camera size={12} /> 胶片日常照片
+                          </span>
+                          <span className="entry-date">{fun.photos.length} 张</span>
+                        </div>
+                        <div className="home-photo-strip">
+                          {fun.photos.slice(0, 3).map((p) => (
+                            <div key={p.id} className="home-photo-mini">
+                              <img src={p.src} alt={p.title} loading="lazy" />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="entry-footer">
+                        <span>随手拍下的光影与日常碎片</span>
+                        <span>查看相册 →</span>
+                      </div>
+                    </div>
                   </div>
                 </section>
               </div>
@@ -573,66 +682,25 @@ export default function App() {
               </div>
             )}
 
-            {/* ==================== 关于与写作指引页 ==================== */}
-            {route.page === 'about' && (
-              <div className="page-enter about-card">
-                <p className="toc-heading" style={{ marginBottom: 10 }}>
-                  ABOUT · 关于这里
-                </p>
-                <h1 className="page-title" style={{ marginBottom: 16 }}>
-                  {site.title}
-                </h1>
-                <div className="editorial-prose">
-                  <p>{site.aboutIntro}</p>
-                  <p>{site.aboutDetail}</p>
-                </div>
-
-                <div className="workflow-grid">
-                  <div className="workflow-item">
-                    <h4>1. 发布 LaTeX 数学笔记</h4>
-                    <p>
-                      把 <code>.tex</code> 文件放进 <code>content/notes/</code>，顶部注释写上{' '}
-                      <code>% subject: 数学分析</code> 与 <code>% tags: ...</code>，推送到 GitHub 自动编译上线，原文件仍可照常在 Overleaf / XeLaTeX 编译。
-                    </p>
-                  </div>
-                  <div className="workflow-item">
-                    <h4>2. 上传手写笔记（图片 / PDF）</h4>
-                    <p>
-                      在 <code>content/handwritten/</code> 下新建一个文件夹，丢入 iPad 导出的图片或 PDF（可选放一个简短的 <code>meta.json</code>），或者直接丢单个 <code>科目-标题.pdf</code> 即可。
-                    </p>
-                  </div>
-                  <div className="workflow-item">
-                    <h4>3. 写个人感悟</h4>
-                    <p>
-                      同样用你顺手的 <code>.tex</code> 文件放进 <code>content/essays/</code>，写上 <code>\title&#123;...&#125;</code> 和正文段落就会以随笔杂志风排版呈现。
-                    </p>
-                  </div>
-                  <div className="workflow-item">
-                    <h4>4. 修改网站信息</h4>
-                    <p>
-                      编辑根目录下的 <code>site.config.json</code>，就能随时改站点名称、卷首语、简介与学科列表，零代码负担。
-                    </p>
-                  </div>
-                </div>
-              </div>
+            {/* ==================== 生活娱乐页（歌单 + 照片） ==================== */}
+            {route.page === 'fun' && (
+              <FunSection fun={fun} onOpenGuide={() => navigateHash('#/guide')} />
             )}
 
+            {/* ==================== 站内操作指南 & 关于 ==================== */}
+            {route.page === 'guide' && <GuidePage site={site} />}
+
             {/* ==================== 文章 / 手写原稿详情页 ==================== */}
-            {route.page === 'read' && activeItem && (
-              activeItem.format === 'handwritten' ? (
-                <HandwrittenViewer
-                  item={activeItem}
-                  onBack={() => navigateHash('#/notes')}
-                />
+            {route.page === 'read' &&
+              activeItem &&
+              (activeItem.format === 'handwritten' ? (
+                <HandwrittenViewer item={activeItem} onBack={() => navigateHash('#/notes')} />
               ) : (
                 <ArticleReader
                   item={activeItem}
-                  onBack={() =>
-                    navigateHash(activeItem.kind === 'essays' ? '#/essays' : '#/notes')
-                  }
+                  onBack={() => navigateHash(activeItem.kind === 'essays' ? '#/essays' : '#/notes')}
                 />
-              )
-            )}
+              ))}
 
             {route.page === 'read' && !activeItem && (
               <div className="empty-state">
@@ -650,7 +718,19 @@ export default function App() {
             <span>
               © {new Date().getFullYear()} {site.author} · {site.title}
             </span>
-            <span>LaTeX 源码 &amp; 手写原稿 · Hosted free on GitHub Pages</span>
+            <span>
+              <a
+                href="#/guide"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateHash('#/guide');
+                }}
+                style={{ textDecoration: 'underline', marginRight: 14 }}
+              >
+                站内操作指南
+              </a>
+              Hosted free on GitHub Pages
+            </span>
           </div>
         </footer>
       </div>
